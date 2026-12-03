@@ -1,0 +1,75 @@
+# Agent Guidelines — VIDYAVERSE
+
+> **CRITICAL RULE — READ FIRST**
+> **NEVER update, create, edit, delete, migrate, install, commit, or push anything without asking the project owner first and receiving explicit approval.**
+
+This document applies to every AI agent working on the **VIDYAVERSE** School Management System backend repository.
+
+---
+
+## 1. Mandatory Permission Policy (Zero Unapproved Changes)
+
+Before making **any** modification to the workspace or repository, an agent **MUST**:
+
+1. **Ask first** — Clearly explain *what* you plan to change, *which files* or commands are involved, and *why*.
+2. **Wait for explicit approval** from the owner before running write operations.
+3. **Stay strictly within scope** — Only perform the exact changes approved by the owner.
+
+This rule applies to:
+- Creating, editing, renaming, or deleting any file (code, docs, config, tests).
+- Running dependency commands (`uv add`, `uv remove`, `uv sync`, `pip install`, etc.).
+- Running Django database or project commands (`makemigrations`, `migrate`, `createsuperuser`, `flush`, etc.).
+- Running Git state-changing commands (`git add`, `git commit`, `git push`, `git reset`, `git rebase`, branch/remote changes).
+- Modifying security, authentication, permissions, or environment settings (see [`sequrity.md`](./sequrity.md)).
+
+Read-only inspection (reading files, searching code, checking `git status`) is allowed to answer questions or prepare a proposal, unless restricted by [`sequrity.md`](./sequrity.md).
+
+---
+
+## 2. Project Overview
+
+- **Project Name**: VIDYAVERSE (`vidyaverse`)
+- **Purpose**: Backend for a School Management System.
+- **Tech Stack**:
+  - Python `>= 3.14` (managed via `uv`)
+  - Django `6.1.4`
+  - Django REST Framework `3.18.3`
+  - Database: SQLite (`vidyaVerse/db.sqlite3` in local development)
+
+---
+
+## 3. Repository Structure
+
+```text
+vidyaVerse/
+├── pyproject.toml              # Project metadata and uv dependencies
+├── requirements.txt            # Pip/uv dependency list
+├── README.md                   # Project description
+├── agent.md                    # Agent rules and workflow (this file)
+├── sequrity.md                 # Security rules for all agents
+├── src/vidyaverse/             # uv package source
+└── vidyaVerse/                 # Django project root
+    ├── manage.py               # Django management script
+    ├── vidyaVerse/             # Core Django configuration (settings, urls, asgi, wsgi)
+    └── mainServer/             # Primary Django app (models, views, admin, tests, migrations)
+```
+
+---
+
+## 4. Engineering & Workflow Standards
+
+When approved to work on a task:
+
+1. **Read Security Rules First**: Follow every requirement in [`sequrity.md`](./sequrity.md).
+2. **Use `uv` for Python Execution**:
+   - Run project commands through `uv run` (e.g., `uv run python vidyaVerse/manage.py check`) rather than global Python.
+3. **Keep Changes Clean & Minimal**:
+   - Avoid duplicating logic; reuse Django/DRF patterns, serializers, permissions, and helpers.
+   - Preserve existing comments, docstrings, and unrelated code.
+4. **Database & Migrations**:
+   - Never hand-edit existing applied migrations or delete `db.sqlite3` without explicit approval.
+5. **Testing & Verification**:
+   - After approved edits, verify with relevant checks (e.g., `uv run python vidyaVerse/manage.py check` / `test`) if permitted.
+   - Never fabricate test results, file paths, or behavior—only report what was directly observed.
+6. **Communication**:
+   - Be concise, cite exact file paths, and flag any risks, missing requirements, or security concerns immediately before acting.
