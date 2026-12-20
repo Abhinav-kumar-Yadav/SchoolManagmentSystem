@@ -37,7 +37,18 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    # Custom apps
+    'rest_framework',
+    'mainServer',
+    'classManagmentServer',
+    'genralManagmentServer',
+    'principleServer',
+    'studentServer',
+    'teacherServer',
 ]
+
+# Tell Django to use your custom User model instead of auth.User
+AUTH_USER_MODEL = 'mainServer.User'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
