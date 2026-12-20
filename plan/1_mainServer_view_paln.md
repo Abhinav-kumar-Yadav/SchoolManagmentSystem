@@ -2,7 +2,7 @@
 
 ## Discription
 - This use for only `mainServer`
-- This plan use to implement the model to register diffent user or components of School.
+- This plan use to implement the view to register diffent user or components of School.
 - first make User registration by using default User api given by Django.
 
 
