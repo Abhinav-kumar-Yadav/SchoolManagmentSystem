@@ -27,3 +27,9 @@ Each student will get unique School_id this id will represent School level uniqu
 
 ## Coding sttyles 
 This project is using sqllite3 db for storing database . 
+Each model will have it's signature so taht it become eassy to recognise.
+The coding style should be simple and biggner friendly.
+
+
+## Sequrity
+- Model code should not have things that can cause sql pentrations.
