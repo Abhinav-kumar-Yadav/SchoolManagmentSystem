@@ -23,6 +23,9 @@
     - last_login (automatic)
     - date_joined (automatic)
 - use django_restframework to make this logic in this view
+- use ModelSerialization in serialization of User
+- give proper statuse with response 
+- handdle run-time error with execption
 
 
 
