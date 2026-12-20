@@ -78,6 +78,9 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'vidyaVerse.wsgi.application'
 
+# Keep authenticated Django sessions for eight hours.
+SESSION_COOKIE_AGE = 8 * 60 * 60
+
 
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
