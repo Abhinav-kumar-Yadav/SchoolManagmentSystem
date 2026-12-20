@@ -1,5 +1,5 @@
 from django.apps import AppConfig
 
 
-class StudnetserverConfig(AppConfig):
-    name = 'studnetServer'
+class TeacherserverConfig(AppConfig):
+    name = 'teacherServer'
