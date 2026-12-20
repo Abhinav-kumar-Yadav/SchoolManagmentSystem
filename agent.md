@@ -73,3 +73,11 @@ When approved to work on a task:
    - Never fabricate test results, file paths, or behavior—only report what was directly observed.
 6. **Communication**:
    - Be concise, cite exact file paths, and flag any risks, missing requirements, or security concerns immediately before acting.
+
+## about readme.md
+- Keep updating Readme file when it is nesseary
+
+## Coding Style 
+- Keep coding style simple and biggner frrendily
+- use function based view writing
+- don't use depricated and unsecure module and methods. And if User try to use give him alert.
