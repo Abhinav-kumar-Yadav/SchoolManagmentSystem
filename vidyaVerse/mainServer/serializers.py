@@ -10,7 +10,13 @@ User = get_user_model()
 
 class UserRegistrationSerializer(serializers.ModelSerializer):
     role = serializers.ChoiceField(
-        choices=("Student", "Teacher", "classManagment")
+        choices=(
+            "Student",
+            "Teacher",
+            "Principal",
+            "classManagment",
+            "genralManagment",
+        )
     )
     password = serializers.CharField(write_only=True, trim_whitespace=False)
 
@@ -50,8 +56,9 @@ class UserRegistrationSerializer(serializers.ModelSerializer):
     def create(self, validated_data):
         role = validated_data.pop("role")
         password = validated_data.pop("password")
-        role_group = Group.objects.filter(name=role).first()
-        if role_group is None:
+        try:
+            role_group = Group.objects.get(name=role)
+        except Group.DoesNotExist:
             raise serializers.ValidationError(
                 {"role": "This role has not been configured by a superuser."}
             )
