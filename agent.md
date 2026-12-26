@@ -85,3 +85,23 @@ When approved to work on a task:
 - Keep coding style simple and biggner frrendily
 - use function based view writing
 - don't use depricated and unsecure module and methods. And if User try to use give him alert.
+
+- during writing view use following style:
+   Write all API endpoints using Django REST Framework (DRF) consistently. Follow these rules:
+1. Always use DRF views: Use @api_view (or APIView) and DRF's Response for every endpoint—including login, logout, and utility views—even if they don't use a serializer.
+2. Never use plain Django HTTP helpers: Do not use JsonResponse, json.loads(request.body), @require_POST, @require_http_methods, or @csrf_exempt.
+3. Use DRF request & auth decorators: Read payloads via request.data, return errors as Response({"detail": "..."}, status=status.HTTP_...), and manage access using @authentication_classes([SessionAuthentication]) and @permission_classes([...]).
+4. Unwrap Django's request when needed: When calling Django's built-in authenticate(), login(), or logout(), pass request._request.
+Match the exact style of this example:
+python
+@api_view(["POST"])
+@authentication_classes([SessionAuthentication])
+@permission_classes([IsAuthenticated])
+def example_view(request):
+    value = request.data.get("key")
+    if not value:
+        return Response({"detail": "Key is required."}, status=status.HTTP_400_BAD_REQUEST)
+    return Response({"detail": "Success"}, status=status.HTTP_200_OK)
+
+- Don't use plain django functionality without askin.
+
